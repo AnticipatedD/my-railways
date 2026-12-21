@@ -1,4 +1,5 @@
 from __future__ import annotations
+from main_devices import main
 
 import os
 from pathlib import Path
