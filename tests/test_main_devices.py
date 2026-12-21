@@ -1,4 +1,4 @@
-from main-devices import main
+from main_devices import main
 import importlib.util
 from pathlib import Path
 
