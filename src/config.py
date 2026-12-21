@@ -3,7 +3,8 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass
 
-@dataclass(frozen=True)
+
+@dataclass
 class Settings:
     app_name: str = "my-railways"
     environment: str = "development"

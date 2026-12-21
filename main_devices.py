@@ -1,13 +1,10 @@
 from __future__ import annotations
 
-import os
-from pathlib import Path
-
 from dotenv import load_dotenv
 
 from src.config import Settings
-from src.logger import get_logger
 from src.device_manager import DeviceManager
+from src.logger import get_logger
 
 load_dotenv()
 

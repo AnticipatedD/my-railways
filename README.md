@@ -28,7 +28,7 @@ npm install
 ```
 # Run device orchestrator
 ```bash
-python main-devices.py
+python main_devices.py
 ```
 
 # Run tests

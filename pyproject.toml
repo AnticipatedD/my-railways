@@ -29,6 +29,12 @@ dev = [
 testpaths = ["tests"]
 python_files = ["test_*.py"]
 
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.setuptools]
+py-modules = ["main_devices"]
+
 [tool.ruff]
 line-length = 100
 target-version = "py311"
