@@ -1,0 +1,43 @@
+name: Local Wi-Fi Speed Test
+
+on:
+  workflow_dispatch:
+    inputs:
+      sender_ip:
+        description: "Local IP of the MATLAB sender machine"
+        required: true
+        type: string
+      port:
+        description: "TCP port"
+        required: false
+        default: "55000"
+        type: string
+
+jobs:
+  measure-throughput:
+    runs-on: self-hosted
+    steps:
+      - name: Connect to sender and measure Mbps
+        shell: bash
+        env:
+          SENDER_IP: ${{ inputs.sender_ip }}
+          PORT: ${{ inputs.port }}
+        run: |
+          python3 - <<'EOF'
+          import os, socket, time
+
+          host = os.environ["SENDER_IP"]
+          port = int(os.environ["PORT"])
+
+          total = 0
+          t0 = time.perf_counter()
+          with socket.create_connection((host, port), timeout=30) as sock:
+              while True:
+                  chunk = sock.recv(65536)
+                  if not chunk:
+                      break
+                  total += len(chunk)
+          elapsed = time.perf_counter() - t0
+          mbps = (total * 8) / (elapsed * 1e6)
+          print(f"Received {total / 1e6:.2f} MB in {elapsed:.3f} s -> Local Wi-Fi Speed: {mbps:.2f} Mbps")
+          EOF
