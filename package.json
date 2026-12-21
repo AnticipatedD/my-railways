@@ -6,6 +6,7 @@
     "lint": "eslint . --ext .ts,.js",
     "test": "pytest -q",
     "build": "tsc --noEmit"
+    "build": "tsc -p web/tsconfig.json --noEmit"
   },
   "devDependencies": {
     "typescript": "^5.5.4",
