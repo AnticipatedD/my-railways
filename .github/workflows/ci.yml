@@ -24,7 +24,7 @@ jobs:
           pip install -e .[dev]
 
       - name: Run pytest
-        run: pytest -q
+        run:  python -m pytest -q
 
   node-check:
     runs-on: ubuntu-latest
