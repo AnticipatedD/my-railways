@@ -79,7 +79,65 @@ line-length = 100
 target-version = "py311"
 ```
 ---
+
 # my-railways
 A complete railways automation and mobile orchestration repository for device control, logging, testing, and CI/CD.
 
----
+# Example
+`configs/base.json`:
+```
+{
+  "compilerOptions": {
+    "noImplicitAny": true,
+    "strictNullChecks": true
+  }
+}
+``
+`tsconfig.json`:
+```
+{
+  "extends": "./configs/base",
+  "files": ["main.ts", "supplemental.ts"]
+}
+```
+`tsconfig.nostrictnull.json`:
+```
+{
+  "extends": "./tsconfig",
+  "compilerOptions": {
+    "strictNullChecks": false
+  }
+}
+```
+Properties with relative paths found in the configuration file, which aren’t excluded from inheritance, will be resolved relative to the configuration file they originated in.
+
+# Include - include
+Specifies an array of filenames or patterns to include in the program. These filenames are resolved relative to the directory containing the tsconfig.json file.
+```
+{
+  "include": ["src/**/*", "tests/**/*"]
+}
+```
+Which would include:
+├── scripts                ⨯
+│   ├── lint.ts            ⨯
+│   ├── update_deps.ts     ⨯
+│   └── utils.ts           ⨯
+├── src                    ✓
+│   ├── client             ✓
+│   │    ├── index.ts      ✓
+│   │    └── utils.ts      ✓
+│   ├── server             ✓
+│   │    └── index.ts      ✓
+├── tests                  ✓
+│   ├── app.test.ts        ✓
+│   ├── utils.ts           ✓
+│   └── tests.d.ts         ✓
+├── package.json
+├── tsconfig.json
+└── yarn.lock
+`include` and `exclude` support wildcard characters to make glob patterns:
+
+`*` matches zero or more characters (excluding directory separators)
+`?` matches any one character (excluding directory separators)
+`**`/ matches any directory nested to any level
